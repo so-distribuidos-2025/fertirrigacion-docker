@@ -1,0 +1,205 @@
+services:
+  #################################### Electrovalvulas ####################################
+  electrovalvula0:
+    image: electrovalvula:1.0
+    container_name: electrovalvula0
+    environment:
+      - ID=0
+    network_mode: host
+    restart: unless-stopped
+    command: ["0"]
+
+  electrovalvula1:
+    image: electrovalvula:1.0
+    container_name: electrovalvula1
+    environment:
+      - ID=1
+    network_mode: host
+    restart: unless-stopped
+    command: ["1"]
+
+  electrovalvula2:
+    image: electrovalvula:1.0
+    container_name: electrovalvula2
+    environment:
+      - ID=2
+    network_mode: host
+    restart: unless-stopped
+    command: ["2"]
+
+  electrovalvula3:
+    image: electrovalvula:1.0
+    container_name: electrovalvula3
+    environment:
+      - ID=3
+    network_mode: host
+    restart: unless-stopped
+    command: ["3"]
+
+  electrovalvula4:
+    image: electrovalvula:1.0
+    container_name: electrovalvula4
+    environment:
+      - ID=4
+    network_mode: host
+    restart: unless-stopped
+    command: ["4"]
+
+  #################################### Controlador ####################################
+  controlador:
+    image: controlador:1.0
+    container_name: controlador
+    network_mode: host
+    depends_on:
+      - electrovalvula0
+      - electrovalvula1
+      - electrovalvula2
+      - electrovalvula3
+      - electrovalvula4
+    restart: unless-stopped
+
+  #################################### Temporizadores ####################################
+  temporizador0:
+    image: temporizador:1.0
+    container_name: temporizador0
+    environment:
+      - ID=0
+    network_mode: host
+    restart: unless-stopped
+    command: ["0"]
+    depends_on: 
+      - controlador
+
+  temporizador1:
+    image: temporizador:1.0
+    container_name: temporizador1
+    environment:
+      - ID=1
+    network_mode: host
+    restart: unless-stopped
+    command: ["1"]
+    depends_on: 
+      - controlador
+
+  temporizador2:
+    image: temporizador:1.0
+    container_name: temporizador2
+    environment:
+      - ID=2
+    network_mode: host
+    restart: unless-stopped
+    command: ["2"]
+    depends_on: 
+      - controlador
+
+  temporizador3:
+    image: temporizador:1.0
+    container_name: temporizador3
+    environment:
+      - ID=3
+    network_mode: host
+    restart: unless-stopped
+    command: ["3"]
+    depends_on: 
+      - controlador
+
+  temporizador4:
+    image: temporizador:1.0
+    container_name: temporizador4
+    environment:
+      - ID=4
+    network_mode: host
+    restart: unless-stopped
+    command: ["4"]
+    depends_on: 
+      - controlador
+
+  #################################### Sensores globales ####################################
+  sensor-iluminacion:
+    image: sensor-iluminacion:1.0
+    container_name: sensor-iluminacion
+    environment:
+      - ID=0
+    network_mode: host
+    restart: unless-stopped
+    command: ["0"]
+    depends_on: 
+      - controlador
+
+  sensor-lluvia:
+    image: sensor-lluvia:1.0
+    container_name: sensor-lluvia
+    environment:
+      - ID=0
+    network_mode: host
+    restart: unless-stopped
+    command: ["0"]
+    depends_on: 
+      - controlador
+
+  sensor-temperatura:
+    image: sensor-temperatura:1.0
+    container_name: sensor-temperatura
+    environment:
+      - ID=0
+    network_mode: host
+    restart: unless-stopped
+    command: ["0"]
+    depends_on: 
+      - controlador
+
+  #################################### Sensores de humedad ####################################
+  sensor-humedad0:
+    image: sensor-humedad:1.0
+    container_name: sensor-humedad0
+    environment:
+      - ID=0
+    command: ["0"]
+    network_mode: host
+    restart: unless-stopped
+    depends_on: 
+      - controlador
+
+  sensor-humedad1:
+    image: sensor-humedad:1.0
+    container_name: sensor-humedad1
+    environment:
+      - ID=1
+    command: ["1"]
+    network_mode: host
+    restart: unless-stopped
+    depends_on: 
+      - controlador
+
+  sensor-humedad2:
+    image: sensor-humedad:1.0
+    container_name: sensor-humedad2
+    environment:
+      - ID=2
+    command: ["2"]
+    network_mode: host
+    restart: unless-stopped
+    depends_on: 
+      - controlador
+
+  sensor-humedad3:
+    image: sensor-humedad:1.0
+    container_name: sensor-humedad3
+    environment:
+      - ID=3
+    command: ["3"]
+    network_mode: host
+    restart: unless-stopped
+    depends_on: 
+      - controlador
+
+  sensor-humedad4:
+    image: sensor-humedad:1.0
+    container_name: sensor-humedad4
+    environment:
+      - ID=4
+    command: ["4"]
+    network_mode: host
+    restart: unless-stopped
+    depends_on: 
+      - controlador

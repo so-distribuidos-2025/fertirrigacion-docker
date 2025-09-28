@@ -1,0 +1,4 @@
+# Imagen base con JDK 24
+FROM openjdk:24-slim
+
+WORKDIR /app
